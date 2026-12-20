@@ -1,0 +1,46 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.pieria-art/pieria-mcp",
+  "title": "Pieria",
+  "description": "See and control a self-hosted Pieria museum-art display: what's showing, skip, search, quiet.",
+  "repository": {
+    "url": "https://github.com/pieria-art/pieria-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "pieria-mcp",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "PIERIA_URL",
+          "description": "Address of your Pieria server, e.g. http://pieria.local:8000",
+          "isRequired": true,
+          "format": "string"
+        },
+        {
+          "name": "PIERIA_TOKEN",
+          "description": "Pieria API token with the read and control scopes",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "PIERIA_DISPLAY",
+          "description": "Default display id, if you have more than one",
+          "isRequired": false,
+          "format": "string"
+        },
+        {
+          "name": "PIERIA_INCLUDE_PERSONAL",
+          "description": "Set to 1 to let the assistant see personal photos",
+          "isRequired": false,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}
